@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Georgia", serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background-color: #f3efe9;
+    color: #ff1616;
+}
+
+/* ================= COVER (HALAMAN DEPAN) ================= */
+.cover {
+    height: 100vh;
+    background-image: url("./image/download (10).jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* overlay coklat transparan */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(226, 212, 204, 0.6);
+}
+
+/* teks di atas gambar */
+.cover-text {
+    position: relative;
+    z-index: 2;
+    color: #fdfbf8;
+    padding: 40px 25px;
+    max-width: 650px;
+}
+
+.cover-text .judul {
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #473009;
+}
+
+.cover-text h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+    color: #57380a;
+}
+
+.cover-text .tanggal {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #6a4d1c;
+}
+
+.cover-text .alamat {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #796542;
+}
+
+.cover-text .tanggal {
+    font-size: 16px;
+    margin-bottom: 40px;   /* jarak ke alamat */
+    margin-top: 15px;      /* jarak dari judul */
+    line-height: 1.8;      /* spasi antar baris */
+    color: #6a4d1c;
+}
+
+.cover-text .alamat {
+    font-size: 16px;
+    margin-bottom: 35px;   /* jarak ke tombol */
+    line-height: 1.9;      /* spasi antar baris */
+    color: #796542;
+}
+
+.detail p {
+    margin-bottom: 30px;   /* jarak antar blok (Tanggal, Akad, Resepsi, Alamat) */
+    line-height: 1.0;      /* spasi antar baris */
+    color: #5a3e2b;        /* coklat soft */
+}
+
+.detail strong {
+    display: inline-block;
+    margin-bottom: 10px;  /* jarak judul ke isi */
+    font-size: 15px;
+    color: #8b5e3c;        /* coklat lebih tegas */
+}
+
+.kata {
+    font-size: 13px;      /* ukuran teks */
+    line-height: 2.0;     /* spasi antar baris */
+    margin: 35px 0;       /* jarak atas & bawah */
+    color: #5a3e2b;       /* coklat soft */
+    text-align: center;
+}
+
+/* tombol */
+.cover-text button {
+    padding: 14px 38px;
+    border-radius: 30px;
+    border: none;
+    background-color: #7c5f48;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cover-text button:hover {
+    background-color: #6f4528;
+}
+
+/* ================= CONTENT (HALAMAN KE-2) ================= */
+.content {
+    display: none;
+    padding: 80px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* background kiri & kanan (mirror) */
+.content::before,
+.content::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background-image: url("./image/download (19).jpg");
+    background-repeat: repeat;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+/* kiri */
+.content::before {
+    left: 0;
+    transform: scaleX(1);
+}
+
+/* kanan (mirror) */
+.content::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* kotak isi */
+.content-box {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    padding: 50px 35px;
+    border-radius: 32px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* ================= TEKS ================= */
+.salam {
+    text-align: center;
+    margin-bottom: 28px;
+    color: #8b5e3c;
+}
+
+.kata {
+    text-align: center;
+    margin: 30px 0;
+    line-height: 1.8;
+    color: #5a3e2b;
+}
+
+.nama {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 25px;
+    color: #5a3e2b;
+}
+
+.ortu {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+    color: #9c7a5a;
+}
+
+hr {
+    margin: 45px auto;
+    width: 60%;
+    border: 1px solid #d8c2a3;
+}
+
+/* ================= AKAD - TANGGAL - RESEPSI ================= */
+.detail-waktu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 55px 0;
+    gap: 25px;
+    text-align: center;
+}
+
+.waktu {
+    width: 30%;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #5a3e2b;
+}
+
+.judul-waktu {
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #8b5e3c;
+}
+
+/* tanggal bulat */
+.tanggal-bulat {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: #f3efe9;
+    border: 2px solid #8b5e3c;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #5a3e2b;
+}
+
+.tanggal-bulat h2 {
+    font-size: 32px;
+    margin: 6px 0;
+}
+
+.tanggal-bulat .hari,
+.tanggal-bulat .bulan {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* ================= ALAMAT ================= */
+.detail {
+    margin-top: 50px;
+    text-align: center;
+    line-height: 1.9;
+    color: #5a3e2b;
+}
+
+/* ================= PENUTUP ================= */
+.penutup {
+    text-align: center;
+    margin-top: 36px;
+    font-style: italic;
+    color: #8b5e3c;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 500px) {
+    .detail-waktu {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .waktu {
+        width: 100%;
+    }
+
+    .tanggal-bulat {
+        margin: 12px 0;
+    }
+
+    .cover-text h1 {
+        font-size: 32px;
+    }
+}
+
+.salam {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #8b5e3c;
+}
+
+/* Bismillah */
+.salam:first-of-type {
+    font-size: 12px;
+    font-weight: 200;
+}
+
+/* Salam pembuka */
+.salam:nth-of-type(2) {
+    font-size: 14px;
+    font-weight: normal;
+}
